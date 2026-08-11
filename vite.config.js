@@ -1,13 +1,21 @@
 import { defineConfig } from 'vite';
 
-// GitHub Pages sirve el proyecto bajo /NOMBRE-DEL-REPO/, no en la raíz del
-// dominio (a menos que el repo se llame "usuario.github.io"). "base" le dice
-// a Vite (y a la app, vía import.meta.env.BASE_URL) ese subdirectorio para
-// que assets/rutas se armen bien.
+// Dos destinos, dos "base" distintos — nunca a mano, siempre por el modo:
 //
-// 👉 Reemplazá NOMBRE-DEL-REPO por el nombre real de tu repositorio de
-// GitHub antes de publicar (ej: si el repo se llama "app-distocia", dejá
-// base: '/app-distocia/').
-export default defineConfig({
-  base: '/maqueta_distocia/',
-});
+// - Web / GitHub Pages: la app se sirve bajo /maqueta_distocia/ (subcarpeta
+//   del dominio github.io), así que TODAS las rutas de assets necesitan ese
+//   prefijo. Es el modo por defecto ("production"), el que usa `npm run build:web`.
+//
+// - APK / Capacitor: el WebView sirve los archivos desde su propia raíz
+//   (https://localhost/ en Android), sin subcarpeta. Con base '/maqueta_distocia/'
+//   ahí, la app buscaría todo un nivel más arriba de donde vive y quedaría
+//   en blanco — por eso el APK necesita base '/'. Se activa con
+//   `npm run build:apk` (usa --mode capacitor, ver package.json), o de
+//   punta a punta con `npm run apk` (build + cap sync).
+//
+// El resto del código (src/lib/assetUrl.js) ya arma las rutas de imágenes/
+// modelos/videos a partir de import.meta.env.BASE_URL, así que no hace
+// falta tocar nada más al cambiar de modo.
+export default defineConfig(({ mode }) => ({
+  base: mode === 'capacitor' ? '/' : '/maqueta_distocia/',
+}));

@@ -2,8 +2,8 @@ name: Publicar en GitHub Pages
 
 # Se ejecuta solo cuando subís cambios a la rama "main". No hace falta
 # tocar este archivo para que ande: instala dependencias, corre
-# "npm run build" (lo mismo que harías vos a mano) y publica la carpeta
-# dist/ resultante en GitHub Pages.
+# "npm run build:web" (build con base '/maqueta_distocia/', el mismo que
+# harías vos a mano) y publica la carpeta dist/ resultante en GitHub Pages.
 on:
   push:
     branches: [main]
@@ -28,7 +28,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: npm run build:web
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Bovinevet</string>
+    <string name="title_activity_main">Bovinevet</string>
+    <string name="package_name">com.bovinevet.app</string>
+    <string name="custom_url_scheme">com.bovinevet.app</string>
+</resources>

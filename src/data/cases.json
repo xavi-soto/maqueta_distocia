@@ -1,0 +1,130 @@
+[
+  {
+    "id": "presentacion-anterior-normal",
+    "title": "Presentación anterior normal",
+    "subtitle": "Referencia y desproporción feto-materna",
+    "level": 1,
+    "levelLabel": "Tracción asistida (nivel 1)",
+    "presentation": "Anterior (longitudinal)",
+    "position": "Dorsosacra",
+    "posture": "Cabeza y miembros anteriores extendidos",
+    "description": "Disposición normal del feto. La distocia aparece cuando el ternero es demasiado grande para la pelvis de la madre (desproporción feto-materna), frecuente en vaquillas de primer parto.",
+    "risk": "Bajo a moderado. Fatiga materna y lesiones del canal del parto si la tracción es excesiva.",
+    "management": "Lubricación abundante y tracción controlada, alternando sobre cada miembro. Episiotomía si es necesario. Cesárea cuando la desproporción es severa.",
+    "model3d": {
+      "file": "/assets/models/vaca.glb",
+      "poster": null,
+      "alt": "Modelo 3D del caso: Presentación anterior normal"
+    },
+    "media": [
+      {
+        "type": "image",
+        "src": "/assets/media/1.png",
+        "caption": "[pendiente de contenido del cliente]",
+        "isPlaceholder": true
+      },
+      {
+        "type": "video",
+        "src": "/assets/media/vaca1.mp4",
+        "caption": "[pendiente de contenido del cliente]",
+        "isPlaceholder": true
+      }
+    ]
+  },
+  {
+    "id": "flexion-carpiana",
+    "title": "Flexión carpiana",
+    "subtitle": "Postura anormal de miembros",
+    "level": 2,
+    "levelLabel": "Corrección manual (nivel 2)",
+    "presentation": "Anterior (longitudinal)",
+    "position": "Dorsosacra",
+    "posture": "Uno o ambos carpos flexionados",
+    "description": "Defecto de postura: uno o ambos carpos quedan flexionados y bloquean el paso del miembro por el canal. Es de las distocias posturales más comunes.",
+    "risk": "Moderado. Riesgo de perforar el útero con la pezuña si no se protege durante la extensión.",
+    "management": "Retropulsión (repulsión) del feto para ganar espacio. Extender el miembro cubriendo la pezuña con la mano en forma de copa para proteger el útero, y recién después traccionar.",
+    "model3d": {
+      "file": "/assets/models/vaca.glb",
+      "poster": null,
+      "alt": "Modelo 3D del caso: Flexión carpiana"
+    },
+    "media": [
+      {
+        "type": "image",
+        "src": "/assets/media/2.png",
+        "caption": "[pendiente de contenido del cliente]",
+        "isPlaceholder": true
+      },
+      {
+        "type": "video",
+        "src": "/assets/media/vaca2.mp4",
+        "caption": "[pendiente de contenido del cliente]",
+        "isPlaceholder": true
+      }
+    ]
+  },
+  {
+    "id": "presentacion-posterior",
+    "title": "Presentación posterior",
+    "subtitle": "Miembros posteriores primero",
+    "level": 3,
+    "levelLabel": "Extracción urgente (nivel 3)",
+    "presentation": "Posterior (longitudinal)",
+    "position": "Dorsosacra",
+    "posture": "Miembros posteriores extendidos hacia el canal",
+    "description": "El feto se presenta con los miembros posteriores primero. Es viable, pero con riesgo elevado de asfixia por compresión del cordón umbilical contra el borde pélvico. No confundir con presentación de nalgas (flexión de cadera).",
+    "risk": "Alto por tiempo. Una vez iniciada la extracción, la demora aumenta el riesgo de muerte fetal por asfixia.",
+    "management": "Tracción controlada pero rápida y sostenida una vez comprobada la disposición. No interrumpir la extracción a medio camino.",
+    "model3d": {
+      "file": "/assets/models/vaca.glb",
+      "poster": null,
+      "alt": "Modelo 3D del caso: Presentación posterior"
+    },
+    "media": [
+      {
+        "type": "image",
+        "src": "/assets/media/3.png",
+        "caption": "[pendiente de contenido del cliente]",
+        "isPlaceholder": true
+      },
+      {
+        "type": "video",
+        "src": "/assets/media/vaca3.mp4",
+        "caption": "[pendiente de contenido del cliente]",
+        "isPlaceholder": true
+      }
+    ]
+  },
+  {
+    "id": "torsion-uterina",
+    "title": "Torsión uterina",
+    "subtitle": "Causa materna",
+    "level": 4,
+    "levelLabel": "Maniobra mayor / quirúrgico (nivel 4)",
+    "presentation": "El feto puede estar en disposición normal; el problema es materno",
+    "position": "No aplica (rotación del útero, no del feto)",
+    "posture": "No aplica",
+    "description": "Rotación del útero sobre su eje longitudinal. Impide la dilatación del cuello uterino y el avance del feto. Es una causa materna, no una malposición fetal.",
+    "risk": "Alto. Compromiso circulatorio del útero y del feto si no se resuelve a tiempo.",
+    "management": "Primera línea no quirúrgica: detorsión manual del feto o rodar a la vaca (rolling) para revertir la rotación. Cesárea solo si esas maniobras fallan.",
+    "model3d": {
+      "file": "/assets/models/vaca.glb",
+      "poster": null,
+      "alt": "Modelo 3D del caso: Torsión uterina"
+    },
+    "media": [
+      {
+        "type": "image",
+        "src": "/assets/media/4.png",
+        "caption": "[pendiente de contenido del cliente]",
+        "isPlaceholder": true
+      },
+      {
+        "type": "video",
+        "src": "/assets/media/torsion-uterina-1.mp4",
+        "caption": "[pendiente de contenido del cliente]",
+        "isPlaceholder": true
+      }
+    ]
+  }
+]

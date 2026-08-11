@@ -1,0 +1,27 @@
+[
+  {
+    "id": "cesarea-campo",
+    "title": "Cesárea en campo",
+     "description": "Procedimiento paso a paso en condiciones de campo",
+    "category": "Cirugía",
+    "src": "/assets/videos/vaca1.mp4",
+    "poster": "/assets/videos/vaca1.jpg"
+  },
+  {
+    "id": "torsion-uterina",
+    "title": "Manejo de torsión uterina",
+     "description": "Procedimiento paso a paso en condiciones de campo",
+    "category": "Maniobra",
+    "src": "/assets/videos/vaca2.mp4",
+    "poster": "/assets/videos/vaca2.jpg"
+  },
+
+   {
+    "id": "flexión-carpiana",
+    "title": "Manejo de flexión carpiana",
+     "description": "Procedimiento paso a paso en condiciones de campo",
+    "category": "Maniobra",
+    "src": "/assets/videos/vaca3.mp4",
+    "poster": "/assets/videos/vaca3.jpg"
+  }
+]

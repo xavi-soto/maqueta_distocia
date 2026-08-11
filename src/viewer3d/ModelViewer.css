@@ -1,0 +1,32 @@
+.model-viewer-el {
+  width: 100%;
+  height: 100%;
+}
+
+.model-viewer-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  text-align: center;
+  padding: var(--space-lg);
+  color: var(--color-text-muted);
+}
+
+/* Un author-stylesheet con "display" gana siempre sobre el default
+   [hidden] { display: none } del user-agent, sin importar especificidad:
+   sin esto, el aviso de "modelo no disponible" queda visible aunque el
+   elemento tenga el atributo hidden puesto por JS. */
+.model-viewer-fallback[hidden] {
+  display: none;
+}
+
+.model-viewer-fallback-path code {
+  background: var(--color-accent-soft);
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+}

@@ -1,0 +1,273 @@
+/*
+ * Sistema de diseño central — Bovinevet.
+ * Tomado de las capturas en design-reference/ (mockup hecho con Stitch).
+ * Esta es la ÚNICA fuente de colores, tipografía, espaciado y radios.
+ * Las pantallas NUNCA deben usar un color/tamaño suelto: siempre var(--...)
+ * o una de las clases reutilizables de más abajo (.btn, .chip, .card...).
+ * Cambiar el look de toda la app = tocar este archivo, nada más.
+ */
+
+:root {
+  /* ---- Color: marca ---- */
+  --color-primary: #e35649; /* magenta/carmín — acción principal, pestaña activa */
+  --color-primary-dark: #78c0b1; /* hover/pressed sobre primario */
+  --color-primary-soft: #0a631121; /* fondo suave para chips/superficies tintadas */
+
+  --color-accent: #e35649; /* azul — acción secundaria, badges informativos */
+  --color-accent-dark: #4a4747;
+  --color-accent-soft: #0a631121;
+
+  --color-success: #86f3ae; /* verde menta — chips de categoría */
+  --color-success-text: #0f6b5c;
+
+  --color-neutral-soft: #e7e8ee; /* chip/badge sin clasificar todavía */
+  --color-neutral-text: #5b5f6b;
+
+  /* ---- Color: superficies y texto ---- */
+  --color-bg: #f8f9ff;
+  --color-surface: #d1e9e495;
+  --color-surface-solid: #ffffff; /* superficie SIEMPRE opaca, para overlays flotantes (popovers, menús) que no pueden dejar ver lo que hay detrás, sin importar el alfa que tenga --color-surface */
+  --color-border: #e4e6ed;
+
+  --color-text: #e35649; /* títulos, casi negro */
+  --color-text-muted: #578f84; /* cuerpo, gris */
+  --color-on-primary: #ffffff;
+  --color-on-accent: #ffffff;
+
+  /* ---- Tipografía ---- */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.85rem;
+  --text-base: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.4rem;
+  --text-2xl: 1.75rem;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* ---- Espaciado y forma ---- */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  --shadow-card: 0 1px 3px rgba(24, 28, 33, 0.08), 0 1px 2px rgba(24, 28, 33, 0.06);
+  --shadow-nav: 0 -2px 8px rgba(24, 28, 33, 0.06);
+
+  /* ---- Splash de inicio ---- */
+  /* Único lugar para ajustar el ritmo del splash. Duración total visible en
+     pantalla ≈ --splash-stagger-delay + --splash-fade-duration + --splash-hold-duration,
+     más --splash-fade-duration otra vez para el fade-out final. */
+  --splash-fade-duration: 500ms; /* cuánto tarda cada fade-in/fade-out */
+  --splash-stagger-delay: 250ms; /* cuánto se atrasa el título respecto al logo */
+  --splash-hold-duration: 1200ms; /* cuánto queda todo visible antes de empezar a desvanecerse */
+
+  /* ---- Nivel de urgencia (1 bajo -> 4 alto) ---- */
+  /* Escala dedicada para el badge de nivel de las distocias: 4 tonos con el
+     mismo peso visual (saturados, texto blanco) para que se lean como una
+     progresión, en vez de reusar --color-success/--color-accent que sirven
+     para otras cosas en la app (chips de "Multimedia", "Pendiente", etc.). */
+  --color-level-1: #2f9e5c; /* verde */
+  --color-level-2: #d99a12; /* ámbar */
+  --color-level-3: #e0722c; /* naranja */
+  --color-level-4: var(--color-primary); /* magenta/rojo — sigue el color de marca */
+  --color-on-level: #ffffff;
+}
+
+/* ---------------------------------------------------------------- */
+/* Botones                                                           */
+/* ---------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: var(--color-primary-dark);
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background: var(--color-accent-soft);
+}
+
+.btn-ghost {
+  background: var(--color-neutral-soft);
+  color: var(--color-text);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+  background: var(--color-border);
+}
+
+/* ---------------------------------------------------------------- */
+/* Chips / badges                                                     */
+/* ---------------------------------------------------------------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+
+.chip-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.chip-accent {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.chip-success {
+  background: var(--color-success);
+  color: var(--color-success-text);
+}
+
+.chip-neutral {
+  background: var(--color-neutral-soft);
+  color: var(--color-neutral-text);
+}
+
+.chip-level-1 {
+  background: var(--color-level-1);
+  color: var(--color-on-level);
+}
+
+.chip-level-2 {
+  background: var(--color-level-2);
+  color: var(--color-on-level);
+}
+
+.chip-level-3 {
+  background: var(--color-level-3);
+  color: var(--color-on-level);
+}
+
+.chip-level-4 {
+  background: var(--color-level-4);
+  color: var(--color-on-level);
+}
+
+/* ---------------------------------------------------------------- */
+/* Tarjetas                                                           */
+/* ---------------------------------------------------------------- */
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.card-accent-primary {
+  border-left: 4px solid var(--color-primary);
+}
+
+.card-accent-accent {
+  border-left: 4px solid var(--color-accent);
+}
+
+.card-accent-success {
+  border-left: 4px solid var(--color-success);
+}
+
+.card-accent-neutral {
+  border-left: 4px solid var(--color-border);
+}
+
+.card-accent-level-1 {
+  border-left: 4px solid var(--color-level-1);
+}
+
+.card-accent-level-2 {
+  border-left: 4px solid var(--color-level-2);
+}
+
+.card-accent-level-3 {
+  border-left: 4px solid var(--color-level-3);
+}
+
+.card-accent-level-4 {
+  border-left: 4px solid var(--color-level-4);
+}
+
+/* ---------------------------------------------------------------- */
+/* Etiquetas de campo                                                 */
+/* ---------------------------------------------------------------- */
+
+/* Encabezado pequeño tipo "PRESENTACIÓN" / "RIESGO" arriba de un valor.
+   Usar esta clase directamente en el <h2>/<h3> de cada campo (no un
+   selector descendiente por sección) para que ningún campo pueda quedar
+   con un estilo distinto por accidente. */
+.field-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 0.3rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* Íconos                                                             */
+/* ---------------------------------------------------------------- */
+
+.icon {
+  display: inline-flex;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.icon svg {
+  width: 1em;
+  height: 1em;
+}

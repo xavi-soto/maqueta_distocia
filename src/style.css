@@ -1,0 +1,91 @@
+/*
+ * Reset + layout del shell de la app. Los VALORES de diseño (colores,
+ * tipografía, radios, espaciado) viven todos en styles/theme.css — acá solo
+ * se consumen con var(--...), nunca se redefinen.
+ */
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+#router-outlet {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.app-header {
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.app-header h1 {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-text);
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.back-link {
+  font-size: var(--text-sm);
+  text-decoration: none;
+  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
+}
+
+.not-found {
+  padding: var(--space-xl) var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+.pending {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.placeholder-banner {
+  margin: var(--space-md) var(--space-md) 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+}

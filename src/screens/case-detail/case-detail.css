@@ -1,0 +1,20 @@
+.case-detail-level-badge {
+  margin-top: var(--space-xs);
+  justify-self: start;
+}
+
+.case-detail {
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.case-detail-field p {
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.case-detail-actions {
+  display: grid;
+  gap: var(--space-sm);
+}
